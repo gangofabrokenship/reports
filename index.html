@@ -1658,7 +1658,8 @@
     </div>
   </div>
 </div>
-        <div id="form-sphere-heal" class="stack form-view hidden">
+        
+    <div id="form-sphere-heal" class="stack form-view hidden">
 
   <style>
     .shrk-chip {
@@ -1681,6 +1682,7 @@
       border-color: #4a3525;
     }
   </style>
+
   <div class="card stack">
     <h2>Врачевательная сфера<span class="blog-links"> <a href="https://catwar.net/blog825919" target="_blank">catwar.net</a> | <a href="https://catwar.su/blog825919" target="_blank">catwar.su</a></span></h2>
 
@@ -1695,6 +1697,7 @@
           <option value="spv">СПВ</option>
         </select>
       </div>
+
       <div class="full heal-sub-resource">
         <label for="healSubResource">Ресурсный патруль</label>
         <select id="healSubResource">
@@ -1703,6 +1706,7 @@
           <option value="мховник">Мховник</option>
         </select>
       </div>
+
       <div class="full heal-sub-exp hidden">
         <label for="healSubExp">Экспедиция</label>
         <select id="healSubExp">
@@ -1710,6 +1714,7 @@
           <option value="вечерняя экспедиция">Вечерняя</option>
         </select>
       </div>
+
       <div class="full heal-sub-spv hidden">
         <label for="healSubSpv">Деятельность</label>
         <select id="healSubSpv">
@@ -1718,20 +1723,24 @@
           <option value="supervision">Надзор</option>
         </select>
       </div>
-      <div class="full heal-sub-spv hidden" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-  <div>
-    <label for="healDutyId">Дежурный (ID)</label>
-    <input id="healDutyId" type="text" class="save-id" placeholder="1234567">
-  </div>
-  <div>
-    <label for="healHeapAdd">Пополнение кучи</label>
-    <input id="healHeapAdd" type="number" min="0" placeholder="0">
-  </div>
-</div>
-      <div id="healCollectorWrap">
+
+      <!-- Дежурный + Пополнение кучи (только СПВ → Дежурство) -->
+      <div id="healDutyWrap" class="full heal-sub-spv hidden" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div>
+          <label for="healDutyId">Дежурный (ID)</label>
+          <input id="healDutyId" type="text" class="save-id" placeholder="1234567">
+        </div>
+        <div>
+          <label for="healHeapAdd">Пополнение кучи</label>
+          <input id="healHeapAdd" type="number" min="0" placeholder="0">
+        </div>
+      </div>
+
+      <div id="healCollectorWrap" class="full">
         <label id="healCollectorLabel" for="healCollectorId">Собирающий (ID)</label>
         <input id="healCollectorId" type="text" class="save-id" placeholder="1234567">
       </div>
+
       <div id="healPartsWrap">
         <label for="healPartIds">Участники (ID через пробел)</label>
         <input id="healPartIds" type="text" class="extra-id" placeholder="123456 789012">
@@ -1739,14 +1748,17 @@
           Чтобы добавить мышей, напишите их количество через плюс после ID: 123456+2
         </div>
       </div>
+
       <div id="healMiceWrap" class="hidden">
         <label for="healMice">Кол-во мышей</label>
         <input id="healMice" type="text" placeholder="1">
       </div>
+
       <div id="healPatientWrap" class="hidden">
         <label for="healPatientId">Кого вылечил (ID)</label>
         <input id="healPatientId" type="text" placeholder="123456">
       </div>
+
       <div id="healDiseaseWrap" class="hidden full">
         <label for="healDisease">Вылечил от</label>
         <select id="healDisease">
@@ -1757,6 +1769,7 @@
           <option value="ссадин от утопления">Ссадины от утопления</option>
         </select>
       </div>
+
       <div id="healReplacedWrap" class="hidden full">
         <div style="font-size: 11px; text-transform: uppercase; opacity: 0.7; margin-bottom: 8px; font-weight: bold; letter-spacing: 0.5px;">
           Заменил и провел мероприятия (нажмите, чтобы выбрать)
@@ -1776,6 +1789,7 @@
       <button class="primary" id="healGenerate">Составить отчёт</button>
     </div>
   </div>
+
   <div class="card">
     <textarea id="healResult" class="output" readonly style="min-height: 100px;"></textarea>
     <div class="actions">

@@ -1514,11 +1514,26 @@ if (healBtn) {
             if (sub === 'вечерняя экспедиция') subConjugated = 'вечерней экспедиции';
             const parts = formatHealIds(qs('healPartIds').value);
             resultText = `[b]${date}[/b]\n[b]Отчёт о ${subConjugated}.[/b]\n[u]Собирающий:[/u] [link${myId}] [${myId}]\n[u]Участники:[/u] ${parts}`;
-        } else if (mainType === 'doc_patrol') {
-            const parts = formatHealIds(qs('healPartIds').value);
-            const helpers = formatHealIds(qs('healHelperIds').value);
-            resultText = `[b]${date}[/b]\n[b]Отчёт о докторском патруле.[/b]\n[u]Собирающий:[/u] [link${myId}] [${myId}]\n[u]Участники:[/u] ${parts}\n[u]Помощники:[/u] ${helpers}`;
-        } else if (mainType === 'free_hunt') {
+        } else if (healMainType === 'doc_patrol') {
+  const date = val('healDate'); 
+  const collector = val('healCollectorId');
+  const partsRaw = val('healPartIds', '').trim();
+
+  const parts = partsRaw
+    ? partsRaw.split(/\s+/).map(id => {
+        const m = id.match(/^(\d+)\+(\d+)$/);
+        if (m) {
+          return `[linkID]${m[1]}[/linkID] ${m[1]} (+${m[2]} мышей)`;
+        }
+        return `[linkID]${id}[/linkID] ${id}`;
+      }).join(', ')
+    : '—';
+
+  result = `[b]${date}[/b]
+[b]Отчёт о докторском патруле.[/b]
+[u]Собирающий:[/u] [linkID]${collector}[/linkID] ${collector}
+[u]Участники:[/u] ${parts}`;
+} else if (mainType === 'free_hunt') {
             const mice = qs('healMice').value || '1';
             resultText = `[b]${date}[/b]\n[b]Отчёт о свободной охоте.[/b]\n[u]Участник:[/u] [link${myId}] [${myId}] (+${mice} мышей)`;
         } else if (mainType === 'spv') {
@@ -1527,9 +1542,16 @@ if (healBtn) {
                 const patientId = qs('healPatientId').value.trim() || 'ID';
                 const disease = qs('healDisease').value;
                 resultText = `[b]${date}[/b]\n[b]Отчёт о лечении.[/b]\nЯ, [link${myId}] [${myId}], вылечил [link${patientId}] от ${disease}.`;
-            } else if (sub === 'duty') {
-                resultText = `[b]${date}[/b]\n[b]Отчёт о дежурстве.[/b]\n[u]Дежурный:[/u] [link${myId}] [${myId}]`;
-            } else if (sub === 'supervision') {
+            } else if (healMainType === 'spv' && healSubSpv === 'duty') {
+  const date = val('healDate'); // или как у вас называется поле даты
+  const dutyId = val('healDutyId');
+  const heap = val('healHeapAdd', '').trim();
+  const heapPart = heap && heap !== '0' ? ` (+${heap} в кучу)` : '';
+
+  result = `[b]${date}[/b]
+[b]Отчёт о дежурстве.[/b]
+[u]Дежурный:[/u] [linkID]${dutyId}[/linkID] ${dutyId}${heapPart}`;
+} else if (sub === 'supervision') {
                 const activeChips = document.querySelectorAll('.shrk-chip.active');
                 const replacedVals = Array.from(activeChips).map(chip => chip.getAttribute('data-value'));
                 const replaced = replacedVals.length > 0 ? replacedVals.join(', ') : '—';

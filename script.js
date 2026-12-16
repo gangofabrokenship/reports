@@ -1,7 +1,7 @@
 const positions = ['малыш', 'малыш-топотушка', 'юнга', 'матрос', 'старший матрос', 'морской волк'];
 const MENTORS_API_URL = 'https://script.google.com/macros/s/AKfycbxIYt1Aqi7-zUL6x918nP6Vn1-p-esx1ql4a050c99y8PKna-GtbFbdajHMStELLLqJrQ/exec';
 const rankTypes = {
-    'юнги': { mentor: true, pirate: false, fem: false, label: 'юнги' },
+    'юнги': { mentor: trueФ, pirate: false, fem: false, label: 'юнги' },
     'матросы': { mentor: false, pirate: true, fem: true, label: 'матросы' },
     'старшие матросы': { mentor: false, pirate: false, fem: true, label: 'старшие матросы' },
     'морские волки': { mentor: false, pirate: false, fem: true, label: 'морские волки' }
@@ -1515,42 +1515,40 @@ if (healBtn) {
             const parts = formatHealIds(qs('healPartIds').value);
             resultText = `[b]${date}[/b]\n[b]Отчёт о ${subConjugated}.[/b]\n[u]Собирающий:[/u] [link${myId}] [${myId}]\n[u]Участники:[/u] ${parts}`;
         } else if (healMainType === 'doc_patrol') {
-  const date = val('healDate'); 
   const collector = val('healCollectorId');
   const partsRaw = val('healPartIds', '').trim();
 
   const parts = partsRaw
     ? partsRaw.split(/\s+/).map(id => {
         const m = id.match(/^(\d+)\+(\d+)$/);
-        if (m) {
-          return `[linkID]${m[1]}[/linkID] ${m[1]} (+${m[2]} мышей)`;
-        }
+        if (m) return `[linkID]${m[1]}[/linkID] ${m[1]} (+${m[2]} мышей)`;
         return `[linkID]${id}[/linkID] ${id}`;
       }).join(', ')
     : '—';
 
-  result = `[b]${date}[/b]
+  const date = val('healDate', new Date().toLocaleDateString('ru-RU'));
+
+  healResult.value = `[b]${date}[/b]
 [b]Отчёт о докторском патруле.[/b]
 [u]Собирающий:[/u] [linkID]${collector}[/linkID] ${collector}
 [u]Участники:[/u] ${parts}`;
-} else if (mainType === 'free_hunt') {
-            const mice = qs('healMice').value || '1';
-            resultText = `[b]${date}[/b]\n[b]Отчёт о свободной охоте.[/b]\n[u]Участник:[/u] [link${myId}] [${myId}] (+${mice} мышей)`;
-        } else if (mainType === 'spv') {
+  return;
+} else if (mainType === 'spv') {
             const sub = qs('healSubSpv').value;
             if (sub === 'heal') {
                 const patientId = qs('healPatientId').value.trim() || 'ID';
                 const disease = qs('healDisease').value;
                 resultText = `[b]${date}[/b]\n[b]Отчёт о лечении.[/b]\nЯ, [link${myId}] [${myId}], вылечил [link${patientId}] от ${disease}.`;
-            } else if (healMainType === 'spv' && healSubSpv === 'duty') {
-  const date = val('healDate'); // или как у вас называется поле даты
+            } else if (healSubSpv === 'duty') {
   const dutyId = val('healDutyId');
   const heap = val('healHeapAdd', '').trim();
   const heapPart = heap && heap !== '0' ? ` (+${heap} в кучу)` : '';
+  const date = val('healDate', new Date().toLocaleDateString('ru-RU'));
 
-  result = `[b]${date}[/b]
+  healResult.value = `[b]${date}[/b]
 [b]Отчёт о дежурстве.[/b]
 [u]Дежурный:[/u] [linkID]${dutyId}[/linkID] ${dutyId}${heapPart}`;
+  return;
 } else if (sub === 'supervision') {
                 const activeChips = document.querySelectorAll('.shrk-chip.active');
                 const replacedVals = Array.from(activeChips).map(chip => chip.getAttribute('data-value'));

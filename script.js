@@ -1,7 +1,7 @@
 const positions = ['малыш', 'малыш-топотушка', 'юнга', 'матрос', 'старший матрос', 'морской волк'];
 const MENTORS_API_URL = 'https://script.google.com/macros/s/AKfycbxIYt1Aqi7-zUL6x918nP6Vn1-p-esx1ql4a050c99y8PKna-GtbFbdajHMStELLLqJrQ/exec';
 const rankTypes = {
-    'юнги': { mentor: trueФ, pirate: false, fem: false, label: 'юнги' },
+    'юнги': { mentor: true, pirate: false, fem: false, label: 'юнги' },
     'матросы': { mentor: false, pirate: true, fem: true, label: 'матросы' },
     'старшие матросы': { mentor: false, pirate: false, fem: true, label: 'старшие матросы' },
     'морские волки': { mentor: false, pirate: false, fem: true, label: 'морские волки' }

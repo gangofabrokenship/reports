@@ -1435,7 +1435,7 @@ function updateHealForm() {
 
     document.querySelector('.heal-sub-resource').classList.toggle('hidden', mainType !== 'resource');
     document.querySelector('.heal-sub-exp').classList.toggle('hidden', mainType !== 'expedition');
-    document.querySelector('.heal-sub-spv').classList.toggle('hidden', mainType !== 'spv');
+    document.querySelectorAll('.heal-sub-spv').forEach(el => el.classList.toggle('hidden', mainType !== 'spv'));
 
     const collectorLabel = qs('healCollectorLabel');
     const collectorWrap = qs('healCollectorWrap');
@@ -1445,9 +1445,9 @@ function updateHealForm() {
     const patientWrap = qs('healPatientWrap');
     const diseaseWrap = qs('healDiseaseWrap');
     const replacedWrap = qs('healReplacedWrap');
+    const dutyWrap = qs('healDutyWrap');
 
     collectorWrap.classList.remove('hidden');
-    collectorWrap.classList.remove('full');
     partsWrap.classList.remove('hidden');
     partsWrap.classList.remove('full');
     docNote.classList.add('hidden');
@@ -1455,6 +1455,7 @@ function updateHealForm() {
     patientWrap.classList.add('hidden');
     diseaseWrap.classList.add('hidden');
     replacedWrap.classList.add('hidden');
+    if (dutyWrap) dutyWrap.classList.add('hidden');
     collectorLabel.innerText = "Собирающий (ID)";
 
     if (mainType === 'doc_patrol') {
@@ -1471,12 +1472,10 @@ function updateHealForm() {
             patientWrap.classList.remove('hidden');
             diseaseWrap.classList.remove('hidden');
         } else if (subSpv === 'duty') {
-            collectorLabel.innerText = "Дежурный (ID)";
-            collectorWrap.classList.add('full');
+            if (dutyWrap) dutyWrap.classList.remove('hidden');
         } else if (subSpv === 'supervision') {
             collectorLabel.innerText = "Надзорный (ID)";
             replacedWrap.classList.remove('hidden');
-            collectorWrap.classList.add('full');
         }
     }
 }
@@ -1580,6 +1579,7 @@ if (healBtn) {
 }
 
 if (healMainEl) updateHealForm();
+
 
 // ===================== ВЕСТНИКИ =====================
 const btnJournal = qs('btnJournal');

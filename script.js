@@ -1432,31 +1432,32 @@ if (qs('tdlGenerate')) {
 function updateHealForm() {
     const mainType = qs('healMainType').value;
     const subSpv = qs('healSubSpv').value;
+
     document.querySelector('.heal-sub-resource').classList.toggle('hidden', mainType !== 'resource');
     document.querySelector('.heal-sub-exp').classList.toggle('hidden', mainType !== 'expedition');
     document.querySelector('.heal-sub-spv').classList.toggle('hidden', mainType !== 'spv');
+
     const collectorLabel = qs('healCollectorLabel');
     const collectorWrap = qs('healCollectorWrap');
     const partsWrap = qs('healPartsWrap');
-    const helpersWrap = qs('healHelpersWrap');
     const docNote = qs('healDocNote');
     const miceWrap = qs('healMiceWrap');
     const patientWrap = qs('healPatientWrap');
     const diseaseWrap = qs('healDiseaseWrap');
     const replacedWrap = qs('healReplacedWrap');
+
     collectorWrap.classList.remove('hidden');
     collectorWrap.classList.remove('full');
     partsWrap.classList.remove('hidden');
     partsWrap.classList.remove('full');
-    helpersWrap.classList.add('hidden');
     docNote.classList.add('hidden');
     miceWrap.classList.add('hidden');
     patientWrap.classList.add('hidden');
     diseaseWrap.classList.add('hidden');
     replacedWrap.classList.add('hidden');
     collectorLabel.innerText = "Собирающий (ID)";
+
     if (mainType === 'doc_patrol') {
-        helpersWrap.classList.remove('hidden');
         docNote.classList.remove('hidden');
         partsWrap.classList.add('full');
     } else if (mainType === 'free_hunt') {
@@ -1479,10 +1480,12 @@ function updateHealForm() {
         }
     }
 }
+
 const healMainEl = qs('healMainType');
 const healSpvEl = qs('healSubSpv');
 if (healMainEl) healMainEl.addEventListener('change', updateHealForm);
 if (healSpvEl) healSpvEl.addEventListener('change', updateHealForm);
+
 function formatHealIds(rawStr) {
     const raw = rawStr.trim().split(/\s+/).filter(Boolean);
     return raw.map(str => {
@@ -1496,7 +1499,11 @@ function formatHealIds(rawStr) {
         return `[link${id}] [${id}]${miceStr}`;
     }).join(', ') || '—';
 }
-document.querySelectorAll('.shrk-chip').forEach(chip => { chip.addEventListener('click', () => chip.classList.toggle('active')); });
+
+document.querySelectorAll('.shrk-chip').forEach(chip => {
+    chip.addEventListener('click', () => chip.classList.toggle('active'));
+});
+
 const healBtn = qs('healGenerate');
 if (healBtn) {
     healBtn.onclick = () => {
@@ -1504,6 +1511,7 @@ if (healBtn) {
         const myId = qs('healCollectorId').value.trim() || 'ID';
         const date = getMoscowDate();
         let resultText = '';
+
         if (mainType === 'resource' || mainType === 'expedition') {
             const sub = mainType === 'resource' ? qs('healSubResource').value : qs('healSubExp').value;
             let subConjugated = sub;
@@ -1514,51 +1522,63 @@ if (healBtn) {
             if (sub === 'вечерняя экспедиция') subConjugated = 'вечерней экспедиции';
             const parts = formatHealIds(qs('healPartIds').value);
             resultText = `[b]${date}[/b]\n[b]Отчёт о ${subConjugated}.[/b]\n[u]Собирающий:[/u] [link${myId}] [${myId}]\n[u]Участники:[/u] ${parts}`;
-        } else if (healMainType === 'doc_patrol') {
-  const collector = val('healCollectorId');
-  const partsRaw = val('healPartIds', '').trim();
+        }
 
-  const parts = partsRaw
-    ? partsRaw.split(/\s+/).map(id => {
-        const m = id.match(/^(\d+)\+(\d+)$/);
-        if (m) return `[linkID]${m[1]}[/linkID] ${m[1]} (+${m[2]} мышей)`;
-        return `[linkID]${id}[/linkID] ${id}`;
-      }).join(', ')
-    : '—';
-
-  const date = val('healDate', new Date().toLocaleDateString('ru-RU'));
-
-  healResult.value = `[b]${date}[/b]
+        else if (mainType === 'doc_patrol') {
+            const collector = val('healCollectorId');
+            const partsRaw = val('healPartIds', '').trim();
+            const parts = partsRaw
+                ? partsRaw.split(/\s+/).map(id => {
+                    const m = id.match(/^(\d+)\+(\d+)$/);
+                    if (m) return `[link${m[1]}] [${m[1]}] (+${m[2]} мышей)`;
+                    return `[link${id}] [${id}]`;
+                  }).join(', ')
+                : '—';
+            resultText = `[b]${date}[/b]
 [b]Отчёт о докторском патруле.[/b]
-[u]Собирающий:[/u] [linkID]${collector}[/linkID] ${collector}
+[u]Собирающий:[/u] [link${collector}] [${collector}]
 [u]Участники:[/u] ${parts}`;
-  return;
-} else if (mainType === 'spv') {
+        }
+
+        else if (mainType === 'free_hunt') {
+            const hunter = val('healCollectorId');
+            const mice = val('healMice', '').trim();
+            const micePart = mice && mice !== '0' ? ` (+${mice} мышей)` : '';
+            resultText = `[b]${date}[/b]
+[b]Отчёт о свободной охоте.[/b]
+[u]Охотник:[/u] [link${hunter}] [${hunter}]${micePart}`;
+        }
+
+        else if (mainType === 'spv') {
             const sub = qs('healSubSpv').value;
+
             if (sub === 'heal') {
                 const patientId = qs('healPatientId').value.trim() || 'ID';
                 const disease = qs('healDisease').value;
-                resultText = `[b]${date}[/b]\n[b]Отчёт о лечении.[/b]\nЯ, [link${myId}] [${myId}], вылечил [link${patientId}] от ${disease}.`;
-            } else if (healSubSpv === 'duty') {
-  const dutyId = val('healDutyId');
-  const heap = val('healHeapAdd', '').trim();
-  const heapPart = heap && heap !== '0' ? ` (+${heap} в кучу)` : '';
-  const date = val('healDate', new Date().toLocaleDateString('ru-RU'));
+                resultText = `[b]${date}[/b]\n[b]Отчёт о лечении.[/b]\nЯ, [link${myId}] [${myId}], вылечил [link${patientId}] [${patientId}] от ${disease}.`;
+            }
 
-  healResult.value = `[b]${date}[/b]
+            else if (sub === 'duty') {
+                const dutyId = val('healDutyId');
+                const heap = val('healHeapAdd', '').trim();
+                const heapPart = heap && heap !== '0' ? ` (+${heap} в кучу)` : '';
+                resultText = `[b]${date}[/b]
 [b]Отчёт о дежурстве.[/b]
-[u]Дежурный:[/u] [linkID]${dutyId}[/linkID] ${dutyId}${heapPart}`;
-  return;
-} else if (sub === 'supervision') {
+[u]Дежурный:[/u] [link${dutyId}] [${dutyId}]${heapPart}`;
+            }
+
+            else if (sub === 'supervision') {
                 const activeChips = document.querySelectorAll('.shrk-chip.active');
                 const replacedVals = Array.from(activeChips).map(chip => chip.getAttribute('data-value'));
                 const replaced = replacedVals.length > 0 ? replacedVals.join(', ') : '—';
                 resultText = `[b]${date}[/b]\n[b]Отчёт о надзоре.[/b]\n[u]Надзорный:[/u] [link${myId}] [${myId}]\n[u]Заменил и провел мероприятия:[/u] ${replaced}`;
             }
         }
+
         qs('healResult').value = resultText;
     };
 }
+
 if (healMainEl) updateHealForm();
 
 // ===================== ВЕСТНИКИ =====================

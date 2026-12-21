@@ -1449,7 +1449,6 @@ function updateHealForm() {
 
     collectorWrap.classList.remove('hidden');
     partsWrap.classList.remove('hidden');
-    partsWrap.classList.remove('full');
     docNote.classList.add('hidden');
     miceWrap.classList.add('hidden');
     patientWrap.classList.add('hidden');
@@ -1460,7 +1459,6 @@ function updateHealForm() {
 
     if (mainType === 'doc_patrol') {
         docNote.classList.remove('hidden');
-        partsWrap.classList.add('full');
     } else if (mainType === 'free_hunt') {
         collectorLabel.innerText = "Участник (ID)";
         partsWrap.classList.add('hidden');
@@ -1472,6 +1470,7 @@ function updateHealForm() {
             patientWrap.classList.remove('hidden');
             diseaseWrap.classList.remove('hidden');
         } else if (subSpv === 'duty') {
+            collectorWrap.classList.add('hidden');
             if (dutyWrap) dutyWrap.classList.remove('hidden');
         } else if (subSpv === 'supervision') {
             collectorLabel.innerText = "Надзорный (ID)";
@@ -1545,7 +1544,7 @@ if (healBtn) {
             const micePart = mice && mice !== '0' ? ` (+${mice} мышей)` : '';
             resultText = `[b]${date}[/b]
 [b]Отчёт о свободной охоте.[/b]
-[u]Охотник:[/u] [link${hunter}] [${hunter}]${micePart}`;
+[u]Участник:[/u] [link${hunter}] [${hunter}]${micePart}`;
         }
 
         else if (mainType === 'spv') {
